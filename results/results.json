@@ -1,0 +1,137 @@
+{
+ "primary_metric": "macro_f1",
+ "direction": "max",
+ "metric_labels": {
+  "macro_f1": "macro-F1",
+  "accuracy": "accuracy",
+  "expected_calibration_error": "ECE (15 intervalles, après calibration)",
+  "mean_latency_ms_per_example": "latence moyenne par texte (ms)",
+  "top5_accuracy": "top-5 accuracy",
+  "rare_class_macro_f1": "macro-F1 des classes rares"
+ },
+ "dataset": {
+  "name": "DeepPavlov/banking77_fr",
+  "config": "default",
+  "split": "test",
+  "n_examples": 120
+ },
+ "approaches": [
+  {
+   "name": "CamemBERT fine-tuné (5 ex./classe)",
+   "role": "reference",
+   "metrics": {
+    "macro_f1": 0.024471824471824475,
+    "accuracy": 0.05,
+    "expected_calibration_error": 0.022506513270024845,
+    "top5_accuracy": 0.15,
+    "rare_class_macro_f1": 0.0,
+    "mean_latency_ms_per_example": 35.51332913330043
+   },
+   "ci95": {
+    "macro_f1": [
+     0.002363604822621216,
+     0.04619828259172522
+    ],
+    "accuracy": [
+     0.016666666666666666,
+     0.09166666666666666
+    ],
+    "expected_calibration_error": [
+     0.002305484887096365,
+     0.06433036125036598
+    ],
+    "top5_accuracy": [
+     0.09166666666666666,
+     0.225
+    ],
+    "rare_class_macro_f1": [
+     0.0,
+     0.0
+    ],
+    "mean_latency_ms_per_example": [
+     32.94388799998463,
+     39.304459199972065
+    ]
+   },
+   "latency_ms": {
+    "p50": 32.76,
+    "p95": 45.99,
+    "n": 30.0
+   },
+   "notes": "385 textes d'entraînement, T = 0.13, débit 23 textes/s en lots de 64"
+  },
+  {
+   "name": "Décision typée par petit LLM (zéro-shot)",
+   "role": "new",
+   "metrics": {
+    "macro_f1": 0.1246106274677703,
+    "accuracy": 0.175,
+    "expected_calibration_error": 0.10046379419526856,
+    "top5_accuracy": 0.325,
+    "rare_class_macro_f1": 0.20833333333333331,
+    "mean_latency_ms_per_example": 2514.514182425016
+   },
+   "ci95": {
+    "macro_f1": [
+     0.08652198614115843,
+     0.17403017617303332
+    ],
+    "accuracy": [
+     0.10833333333333334,
+     0.25
+    ],
+    "expected_calibration_error": [
+     0.0389111040934307,
+     0.17441382482124357
+    ],
+    "top5_accuracy": [
+     0.24166666666666667,
+     0.4166666666666667
+    ],
+    "rare_class_macro_f1": [
+     0.0,
+     0.3333333333333333
+    ],
+    "mean_latency_ms_per_example": [
+     2496.6136214083535,
+     2533.7468691500326
+    ]
+   },
+   "latency_ms": {
+    "p50": 2526.64,
+    "p95": 2705.48,
+    "n": 120.0
+   },
+   "notes": "Qwen/Qwen3-0.6B, zéro-shot, T = 1.05, 0 sorties illisibles, contrôle positif 0%, 120 textes évalués, lot de 1 ; exécution : {'model': 'Qwen/Qwen3-0.6B', 'device': 'cpu', 'dtype': 'torch.float32', 'attention': 'sdpa', 'cache_argument': 'cache', 'cache_class': 'DynamicCache', 'transformers': '5.27.1', 'torch': '2.16.0+cpu', 'prefix_tokens': 468, 'label_tokens': 347}"
+  }
+ ],
+ "phase": "public",
+ "scale": "reduced",
+ "seed": 42,
+ "date": "2026-12-19T02:58:36+00:00",
+ "environment": {
+  "python": "3.12.16",
+  "system": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.41",
+  "cpu": 4,
+  "ram_gb": 15.6,
+  "device": "cpu",
+  "gpu": null,
+  "scale": "reduced",
+  "versions": {
+   "torch": "2.16.0+cpu",
+   "transformers": "5.27.1",
+   "datasets": "5.2.0",
+   "sentence-transformers": "6.3.0",
+   "scikit-learn": "1.10.0",
+   "numpy": "2.5.5",
+   "pandas": "3.1.2",
+   "openai": "3.74.1",
+   "xgboost": "3.4.1"
+  }
+ },
+ "service_calls": {
+  "n": 0,
+  "failures": 0,
+  "seconds": 0
+ }
+}
